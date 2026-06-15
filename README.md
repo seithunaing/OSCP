@@ -31,10 +31,12 @@ with all applicable laws.
 | **Validity** | Lifetime — no renewal, OSCP+ — 3 Years |
 
 **Scoring:** 
-· 40 points AD + 3 local.txt flags (70 points) · 
-· 40 points AD + 2 local.txt flags + 1 proof.txt flag (70 points) · 
-· 20 points AD + 3 local.txt flags + 2 proof.txt flag (70 points) · 
-· 10 points AD + 3 fully completed stand-alone machines (70 points) · .
+| AD | Standalone | Marks |
+|----|------------|-------|
+| 40 points AD | 3 local.txt flags | 70 points | 
+| 40 points AD | 2 local.txt flags + 1 proof.txt flag | 70 points | 
+| 20 points AD | 3 local.txt flags + 2 proof.txt flag | 70 points |
+| 10 points AD | 3 fully completed machines | 70 points |
 
 ---
 
