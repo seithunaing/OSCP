@@ -28,9 +28,13 @@ with all applicable laws.
 | **Pass score** | 70 / 100 |
 | **Lab access** | 90-day PWK lab access included |
 | **Metasploit** | Limited to one machine per exam |
-| **Validity** | Lifetime — no renewal, OSCP+ - 3 Years |
+| **Validity** | Lifetime — no renewal, OSCP+ — 3 Years |
 
-**Scoring:** · 40 points AD + 3 local.txt flags (70 points) · 40 points AD + 2 local.txt flags + 1 proof.txt flag (70 points) · 20 points AD + 3 local.txt flags + 2 proof.txt flag (70 points) · 10 points AD + 3 fully completed stand-alone machines (70 points) · .
+**Scoring:** 
+· 40 points AD + 3 local.txt flags (70 points) · 
+· 40 points AD + 2 local.txt flags + 1 proof.txt flag (70 points) · 
+· 20 points AD + 3 local.txt flags + 2 proof.txt flag (70 points) · 
+· 10 points AD + 3 fully completed stand-alone machines (70 points) · .
 
 ---
 
