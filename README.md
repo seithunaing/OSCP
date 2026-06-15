@@ -84,4 +84,4 @@ scan → enumerate every service → research vulns → exploit → stabilise sh
 ---
 
 ## Reference 
-- [OSCP+_Exam_FAQ](https://help.offsec.com/hc/en-us/articles/4412170923924-OSCP-Exam-FAQ)
+- [OSCP+ Exam FAQ](https://help.offsec.com/hc/en-us/articles/4412170923924-OSCP-Exam-FAQ)

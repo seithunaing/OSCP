@@ -1,0 +1,99 @@
+# 03 — Service Enumeration: Port by Port
+
+[← Back to index](README.md)
+
+## 3.1 SMB / Samba (445, 139)
+
+```bash
+# Null session enumeration
+smbclient -L //TARGET -N
+crackmapexec smb TARGET
+crackmapexec smb TARGET --shares -u '' -p ''
+enum4linux-ng -A TARGET
+
+# RID cycling — enumerate users
+impacket-lookupsid anonymous@TARGET -no-pass
+crackmapexec smb TARGET -u '' -p '' --rid-brute
+
+# Access shares
+smbclient //TARGET/SHARENAME -N
+smbmap -H TARGET
+smbmap -H TARGET -u USER -p PASS -r SHARE
+
+# SMB vulnerabilities
+sudo nmap --script='smb-vuln-ms17-010,smb-vuln-ms08-067' -p 445 TARGET
+
+# Mount SMB share
+sudo mount -t cifs //TARGET/SHARE /mnt -o username=user,password=pass
+```
+
+## 3.2 FTP (21)
+
+```bash
+# Anonymous FTP
+ftp TARGET
+# Username: anonymous   Password: anonymous or blank
+
+# nmap FTP scripts
+nmap --script='ftp-anon,ftp-bounce,ftp-syst,ftp-brute' -p 21 TARGET
+
+# Download all files recursively
+wget -m --no-passive ftp://anonymous:@TARGET
+
+# Brute force FTP
+hydra -l admin -P /usr/share/wordlists/rockyou.txt ftp://TARGET
+```
+
+## 3.3 HTTP / HTTPS (80, 443, 8080, 8443)
+
+```bash
+# Manual checks
+curl -I http://TARGET
+curl -s http://TARGET/robots.txt
+curl -s http://TARGET/sitemap.xml
+curl -s http://TARGET/.well-known/
+curl -s http://TARGET/server-status
+
+# Check common sensitive files
+for path in 'wp-login.php' 'admin' 'administrator' 'login' '.git/config' \
+    'backup.zip' 'db.php' 'config.php' 'web.config' '.env'; do
+    curl -so /dev/null -w '%{http_code} %{url}\n' http://TARGET/$path
+done
+
+# View page source and JS files
+curl -s http://TARGET/ | grep -i 'src\|href\|action\|api'
+```
+
+## 3.4 SNMP (UDP 161)
+
+```bash
+# Brute force community strings
+onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp.txt TARGET
+
+# Walk SNMP tree
+snmpwalk -v2c -c public TARGET
+snmpwalk -v1 -c public TARGET 1.3.6.1.4.1.77.1.2.25       # Windows users
+snmpwalk -v1 -c public TARGET 1.3.6.1.2.1.25.4.2.1.2      # Running processes
+snmpwalk -v1 -c public TARGET 1.3.6.1.2.1.25.6.3.1.2      # Installed software
+
+# snmp-check
+snmp-check TARGET -c public
+```
+
+## 3.5 Other Services
+
+| Port | Service | Key Enumeration Commands |
+|------|---------|--------------------------|
+| 22 | SSH | `ssh-audit TARGET`; banner grab `nc TARGET 22`; try defaults; check version CVEs |
+| 25 | SMTP | `telnet TARGET 25`; `EHLO`; `VRFY user`; `smtp-user-enum -M VRFY -U users.txt -t TARGET` |
+| 110 | POP3 | `telnet TARGET 110`; `USER`/`PASS`; `LIST`; `RETR 1` |
+| 143 | IMAP | `telnet TARGET 143`; `LOGIN user pass`; `SELECT INBOX`; `FETCH 1 BODY[]` |
+| 1433 | MSSQL | `impacket-mssqlclient sa@TARGET`; `crackmapexec mssql TARGET -u sa -p ''` |
+| 3306 | MySQL | `mysql -h TARGET -u root -p`; `mysqldump`; `show databases` |
+| 3389 | RDP | `nmap --script='rdp-enum-encryption'`; `xfreerdp /v:TARGET /u:user /p:pass` |
+| 5985 | WinRM | `evil-winrm -i TARGET -u user -p pass`; `crackmapexec winrm TARGET` |
+| 5432 | PgSQL | `psql -h TARGET -U postgres`; `\l`; `SELECT version()` |
+
+---
+
+[← Prev: 02 — Information Gathering & Scanning](02-information-gathering-and-scanning.md) | [Next: 04 — Vulnerability Research →](04-vulnerability-research.md)
