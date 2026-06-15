@@ -80,3 +80,8 @@ non-obvious vectors.
 scan → enumerate every service → research vulns → exploit → stabilise shell
      → privesc enumeration → escalate → screenshot proof → repeat
 ```
+
+---
+
+## Reference 
+- [OSCP+_Exam_FAQ](https://help.offsec.com/hc/en-us/articles/4412170923924-OSCP-Exam-FAQ)
