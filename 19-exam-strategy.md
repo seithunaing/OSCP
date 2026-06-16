@@ -42,9 +42,8 @@
 ## 19.4 Scoring Optimization
 
 You need **70 points** to pass. 3 full machines (30 pts) + AD set (40 pts) = 70 pts exactly.
-If you complete AD and 2 full machines, you pass even without bonus points. With bonus points
-(10), you can pass with 2 machines + partial AD. **Target the AD set early — it's
-all-or-nothing.**
+If you complete AD and 2 full machines, you pass. You can pass with 2 machines + partial AD. 
+**Target the AD set early — it's all-or-nothing.**
 
 ---
 

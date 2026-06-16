@@ -2,7 +2,7 @@
 
 [← Back to index](README.md)
 
-## Buffer Overflow on OSCP
+## Buffer Overflow on OSCP (Not Included Anymore)
 
 OSCP traditionally included a dedicated Windows 32-bit buffer overflow machine worth 25
 points. The newer OSCP+ format has moved away from BOF as a separate machine, but BOF
