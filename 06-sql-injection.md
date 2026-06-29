@@ -1,8 +1,8 @@
-# 07 — SQL Injection
+# 06 — SQL Injection
 
 [← Back to index](README.md)
 
-## 7.1 Manual SQL Injection
+## 6.1 Manual SQL Injection
 
 ```sql
 -- Detection payloads
@@ -39,7 +39,7 @@
 ' AND 1=(SELECT 1 FROM pg_sleep(5))--    -- PostgreSQL
 ```
 
-## 7.2 sqlmap — Automated SQLi
+## 6.2 sqlmap — Automated SQLi
 
 ```bash
 # GET parameter
@@ -66,4 +66,4 @@ sqlmap -u 'http://TARGET/' --cookie='session=abc123' -p session --batch --dbs
 
 ---
 
-[← Prev: 06 — Web Application Attacks](06-web-application-attacks.md) | [Next: 08 — Client-Side Attacks →](08-client-side-attacks.md)
+[← Prev: 05 — Web Application Attacks](05-web-application-attacks.md) | [Next: 07 — Client-Side Attacks →](08-client-side-attacks.md)

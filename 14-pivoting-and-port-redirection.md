@@ -1,8 +1,8 @@
-# 15 — Pivoting & Port Redirection
+# 14 — Pivoting & Port Redirection
 
 [← Back to index](README.md)
 
-## 15.1 SSH Tunneling
+## 14.1 SSH Tunneling
 
 ```bash
 # Local port forward — access internal service through SSH
@@ -24,7 +24,7 @@ ssh -J user@HOP1 user@HOP2
 ssh -L 8080:INTERNAL:80 -J user@HOP1 user@HOP2
 ```
 
-## 15.2 Ligolo-ng (Best Pivoting Tool)
+## 14.2 Ligolo-ng (Best Pivoting Tool)
 
 ```bash
 # Kali: setup TUN interface and start proxy
@@ -60,7 +60,7 @@ nmap -sV 10.10.x.5
 [Agent] >> listener_add --addr 0.0.0.0:4444 --to 127.0.0.1:4444
 ```
 
-## 15.3 Chisel & socat
+## 14.3 Chisel & socat
 
 ```bash
 # Chisel reverse SOCKS proxy
@@ -82,4 +82,4 @@ netsh interface portproxy add v4tov4 listenport=8080 listenaddress=0.0.0.0 conne
 
 ---
 
-[← Prev: 14 — Active Directory Attacks](14-active-directory-attacks.md) | [Next: 16 — Metasploit Framework →](16-metasploit-framework.md)
+[← Prev: 13 — Active Directory Attacks](14-active-directory-attacks.md) | [Next: 15 — Metasploit Framework →](16-metasploit-framework.md)

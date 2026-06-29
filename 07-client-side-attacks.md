@@ -1,8 +1,8 @@
-# 08 — Client-Side Attacks
+# 07 — Client-Side Attacks
 
 [← Back to index](README.md)
 
-## 8.1 Malicious Documents — Macro Payload
+## 7.1 Malicious Documents — Macro Payload
 
 ```vba
 ' Word macro payload (VBA)
@@ -19,7 +19,7 @@ Sub AutoOpen()
 End Sub
 ```
 
-## 8.2 HTA File Attack
+## 7.2 HTA File Attack
 
 ```bash
 # HTA file — runs VBScript/JScript in Windows
@@ -38,7 +38,7 @@ EOF
 python3 -m http.server 80
 ```
 
-## 8.3 Capturing Credentials — Responder
+## 7.3 Capturing Credentials — Responder
 
 ```bash
 # Responder — capture NTLMv2 hashes via LLMNR/NBT-NS poisoning
@@ -58,4 +58,4 @@ sudo responder -I eth0 -rdwv
 
 ---
 
-[← Prev: 07 — SQL Injection](07-sql-injection.md) | [Next: 09 — File Transfers →](09-file-transfers.md)
+[← Prev: 06 — SQL Injection](07-sql-injection.md) | [Next: 08 — File Transfers →](09-file-transfers.md)

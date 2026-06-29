@@ -1,8 +1,8 @@
-# 19 — Exam Strategy — How to Pass OSCP
+# 18 — Exam Strategy — How to Pass OSCP
 
 [← Back to index](README.md)
 
-## 19.1 Before the Exam
+## 18.1 Before the Exam
 
 | Preparation Item | Details |
 |------------------|---------|
@@ -15,7 +15,7 @@
 | Wordlists ready | Ensure rockyou.txt and seclists are readily accessible |
 | Screenshot tool | Know how to take and save screenshots quickly |
 
-## 19.2 Exam Day Time Management
+## 18.2 Exam Day Time Management
 
 | Time Window | Recommended Action | Points Goal |
 |-------------|--------------------|-------------|
@@ -27,7 +27,7 @@
 | Hour 22–23 | Verify all screenshots, collect all flags, check proof.txt values | Quality check |
 | Hour 23–23:45 | Graceful shutdown — take final screenshots, confirm documented | Final prep |
 
-## 19.3 If You Get Stuck
+## 18.3 If You Get Stuck
 
 | Stuck Situation | Action |
 |-----------------|--------|
@@ -39,12 +39,13 @@
 | Nothing working after 2 hours | Leave and come back — fresh eyes on a different machine first |
 | Low on time | Abandon hard machines, ensure easy/medium machines are fully rooted + screenshots |
 
-## 19.4 Scoring Optimization
+## 18.4 Scoring Optimization
 
 You need **70 points** to pass. 3 full machines (30 pts) + AD set (40 pts) = 70 pts exactly.
-If you complete AD and 2 full machines, you pass. You can pass with 2 machines + partial AD. 
-**Target the AD set early — it's all-or-nothing.**
+If you complete AD and 2 full machines, you pass even without bonus points. With bonus points
+(10), you can pass with 2 machines + partial AD. **Target the AD set early — it's
+all-or-nothing.**
 
 ---
 
-[← Prev: 18 — Reporting](18-reporting.md) | [Next: 20 — Master Cheatsheet →](20-master-cheatsheet.md)
+[← Prev: 17 — Looting Checklist](18-looting-checklist.md) | [Next: 19 — Reporting →](19-reporting.md)

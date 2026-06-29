@@ -1,4 +1,4 @@
-# 18 — Reporting — OSCP Exam Report
+# 19 — Reporting — OSCP Exam Report
 
 [← Back to index](README.md)
 
@@ -10,7 +10,7 @@ OffSec provides a report template. Your report must include: service version enu
 vulnerability description, step-by-step exploitation with commands and screenshots, and
 `local.txt`/`proof.txt` screenshots with `whoami` + `hostname` + IP.
 
-## 18.1 Required Screenshots for Each Machine
+## 19.1 Required Screenshots for Each Machine
 
 | Screenshot | Command to Run | Notes |
 |------------|----------------|-------|
@@ -19,7 +19,7 @@ vulnerability description, step-by-step exploitation with commands and screensho
 | Root/System flag | `cat /root/proof.txt` or `cat C:\Users\Administrator\Desktop\proof.txt` | Include flag value |
 | Root proof screenshot | `whoami` (root/SYSTEM) + hostname + IP + `cat proof.txt` | Combined screenshot |
 
-## 18.2 Required Proof Screenshot Format
+## 19.2 Required Proof Screenshot Format
 
 ```bash
 # Linux proof screenshot — capture ALL in one terminal
@@ -34,7 +34,7 @@ whoami && hostname && type C:\Users\Administrator\Desktop\proof.txt && ipconfig
 > Take the screenshot immediately — don't rely on notes alone. If Metasploit is used,
 > document which machine and why it was chosen.
 
-## 18.3 Report Structure
+## 19.3 Report Structure
 
 | Section | Content | Notes |
 |---------|---------|-------|
@@ -46,4 +46,4 @@ whoami && hostname && type C:\Users\Administrator\Desktop\proof.txt && ipconfig
 
 ---
 
-[← Prev: 17 — Antivirus Evasion](17-antivirus-evasion.md) | [Next: 19 — Exam Strategy →](19-exam-strategy.md)
+[← Prev: 18 — Exam Strategy](18-exam-strategy.md) | [Next: 20 — Master Cheatsheet →](19-master-cheatsheet.md)

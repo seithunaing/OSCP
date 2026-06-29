@@ -1,8 +1,8 @@
-# 11 — Linux Privilege Escalation
+# 10 — Linux Privilege Escalation
 
 [← Back to index](README.md)
 
-## 11.1 Automated Enumeration
+## 10.1 Automated Enumeration
 
 ```bash
 # LinPEAS — most comprehensive
@@ -18,7 +18,7 @@ chmod +x /tmp/les.sh && /tmp/les.sh 2>/dev/null
 chmod +x /tmp/lse.sh && /tmp/lse.sh -l 2
 ```
 
-## 11.2 Manual Enumeration Checklist
+## 10.2 Manual Enumeration Checklist
 
 ```bash
 # Identity
@@ -55,7 +55,7 @@ find / -name '*.conf' -o -name 'config.php' -o -name '.env' 2>/dev/null | xargs 
 ps aux | grep root
 ```
 
-## 11.3 Sudo Abuse — GTFOBins
+## 10.3 Sudo Abuse — GTFOBins
 
 ```bash
 # Check sudo rights
@@ -82,7 +82,7 @@ gcc -fPIC -shared -o /tmp/shell.so /tmp/shell.c -nostartfiles
 sudo LD_PRELOAD=/tmp/shell.so any_allowed_sudo_command
 ```
 
-## 11.4 SUID Binary Abuse
+## 10.4 SUID Binary Abuse
 
 ```bash
 # Find SUID binaries
@@ -106,7 +106,7 @@ ltrace /path/to/suid_binary
 strace /path/to/suid_binary 2>&1 | grep exec
 ```
 
-## 11.5 Cron Job Exploitation
+## 10.5 Cron Job Exploitation
 
 ```bash
 # Watch for cron jobs running as root
@@ -127,7 +127,7 @@ EOF
 chmod +x privesc.sh
 ```
 
-## 11.6 Capabilities & Other Vectors
+## 10.6 Capabilities & Other Vectors
 
 ```bash
 # Capabilities
@@ -160,4 +160,4 @@ uname -r
 
 ---
 
-[← Prev: 10 — Shells & Payloads](10-shells-and-payloads.md) | [Next: 12 — Windows Privilege Escalation →](12-windows-privilege-escalation.md)
+[← Prev: 09 — Shells & Payloads](10-shells-and-payloads.md) | [Next: 11 — Windows Privilege Escalation →](12-windows-privilege-escalation.md)

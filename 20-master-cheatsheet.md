@@ -107,4 +107,4 @@ john hash.txt --wordlist=rockyou.txt
 
 ---
 
-[← Prev: 19 — Exam Strategy](19-exam-strategy.md) | [Back to index](README.md)
+[← Prev: 19 — Reporting](19-reporting.md) | [Back to index](README.md)

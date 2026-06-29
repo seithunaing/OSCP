@@ -1,4 +1,4 @@
-# 16 — Metasploit Framework
+# 15 — Metasploit Framework
 
 [← Back to index](README.md)
 
@@ -6,7 +6,7 @@
 > it for the machine where you need it most (usually the hardest standalone or as a backup).
 > You must be able to exploit everything else without Metasploit.
 
-## 16.1 Essential msfconsole Commands
+## 15.1 Essential msfconsole Commands
 
 ```text
 # Search for modules
@@ -40,7 +40,7 @@ sessions -k 1
 background        # Or Ctrl+Z
 ```
 
-## 16.2 Meterpreter Post-Exploitation
+## 15.2 Meterpreter Post-Exploitation
 
 ```text
 # System info
@@ -74,4 +74,4 @@ run -j
 
 ---
 
-[← Prev: 15 — Pivoting & Port Redirection](15-pivoting-and-port-redirection.md) | [Next: 17 — Antivirus Evasion →](17-antivirus-evasion.md)
+[← Prev: 14 — Pivoting & Port Redirection](15-pivoting-and-port-redirection.md) | [Next: 16 — Antivirus Evasion →](17-antivirus-evasion.md)

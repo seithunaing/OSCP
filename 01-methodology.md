@@ -29,7 +29,7 @@ When stuck: enumerate more, check different services, look for non-obvious attac
 
 # 1. Scan
 sudo nmap -p- --min-rate 5000 -T4 TARGET -oA nmap/allports
-sudo nmap -sV -sC -O -p PORTS TARGET -oA nmap/detailed
+sudo nmap -sV -sC -p PORTS TARGET -oA nmap/detailed
 
 # 2. Enumerate every service
 #    Web:    gobuster, nikto, manual browsing, source code review
