@@ -11,6 +11,8 @@ PORTS=$(grep '/tcp.*open' nmap/allports.nmap | awk -F/ '{printf "%s,",$1}' | sed
 
 # Phase 2 — detailed service scan on open ports
 sudo nmap -sV -sC -p$PORTS TARGET -oA nmap/detailed
+# or
+nmap -sCV -O -p- -oA full TARGET 
 
 # Phase 3 — vulnerability scripts on interesting services
 sudo nmap --script='vuln' -p$PORTS TARGET
