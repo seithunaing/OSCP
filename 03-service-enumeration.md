@@ -94,6 +94,17 @@ snmp-check TARGET -c public
 | 5985 | WinRM | `evil-winrm -i TARGET -u user -p pass`; `crackmapexec winrm TARGET` |
 | 5432 | PgSQL | `psql -h TARGET -U postgres`; `\l`; `SELECT version()` |
 
+
+## 3.5 .git 
+
+```bash
+mkdir src
+
+git-dumper http://TARGET/.git src/
+git log 
+grep -R TARGET 
+```
+
 ---
 
 [← Prev: 02 — Information Gathering & Scanning](02-information-gathering-and-scanning.md) | [Next: 04 — Vulnerability Research →](04-vulnerability-research.md)

