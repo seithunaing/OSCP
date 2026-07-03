@@ -87,22 +87,36 @@ snmp-check TARGET -c public
 | 22 | SSH | `ssh-audit TARGET`; banner grab `nc TARGET 22`; try defaults; check version CVEs |
 | 25 | SMTP | `telnet TARGET 25`; `EHLO`; `VRFY user`; `smtp-user-enum -M VRFY -U users.txt -t TARGET` |
 | 110 | POP3 | `telnet TARGET 110`; `USER`/`PASS`; `LIST`; `RETR 1` |
+| 135 | Rpc |  | 
 | 143 | IMAP | `telnet TARGET 143`; `LOGIN user pass`; `SELECT INBOX`; `FETCH 1 BODY[]` |
 | 1433 | MSSQL | `impacket-mssqlclient sa@TARGET`; `crackmapexec mssql TARGET -u sa -p ''` |
+| 3128 | Squid | `curl -i --proxy http://$IP:3128 http://$IP` |
 | 3306 | MySQL | `mysql -h TARGET -u root -p`; `mysqldump`; `show databases` |
 | 3389 | RDP | `nmap --script='rdp-enum-encryption'`; `xfreerdp /v:TARGET /u:user /p:pass` |
 | 5985 | WinRM | `evil-winrm -i TARGET -u user -p pass`; `crackmapexec winrm TARGET` |
 | 5432 | PgSQL | `psql -h TARGET -U postgres`; `\l`; `SELECT version()` |
 
 
-## 3.5 .git 
+## 3.6 Git (.git) 
 
 ```bash
 mkdir src
 
 git-dumper http://TARGET/.git src/
 git log 
+git show xxxx
 grep -R TARGET 
+```
+
+## 3.7 Docker 
+
+```bash
+# If we found docker-config
+mkdir name 
+cd name 
+vi docker-config.yaml
+docker compose up -d
+docker compose ps 
 ```
 
 ---

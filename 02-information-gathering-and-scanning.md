@@ -84,6 +84,9 @@ ffuf -u http://TARGET -H 'Host: FUZZ.TARGET_DOMAIN' \
     -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt \
     -mc 200,301,302
 
+# Vhost - IF some applications don't allow vhost fuzzing. Try This. 
+ffuf -c -r -w "/usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt" -u "http://FUZZ.TARGET/"
+
 # Username Fuzzing - Run untill it completed. 
 ffuf -request login.req -request-proto http -w /usr/share/seclists/Usernames/Names/names.txt
 

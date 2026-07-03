@@ -27,6 +27,9 @@ hashcat -m 1000 hashes.txt rockyou.txt -r /usr/share/hashcat/rules/best64.rule
 john hashes.txt --wordlist=/usr/share/wordlists/rockyou.txt
 john hashes.txt --format=nt --wordlist=rockyou.txt
 unshadow /etc/passwd /etc/shadow > combined.txt && john combined.txt
+
+# gitea2hachcat 
+python3 gitea2hashcat.py name.db
 ```
 
 ## 12.2 Online Brute Force
