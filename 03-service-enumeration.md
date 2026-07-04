@@ -17,6 +17,8 @@ crackmapexec smb TARGET -u '' -p '' --rid-brute
 
 # Access shares
 smbclient //TARGET/SHARENAME -N
+smbclient -U 'DOMAIN/$USER%$PASS' //$DC_IP/SHARED-NAME
+
 smbmap -H TARGET
 smbmap -H TARGET -u USER -p PASS -r SHARE
 
@@ -117,6 +119,37 @@ cd name
 vi docker-config.yaml
 docker compose up -d
 docker compose ps 
+```
+
+## 3.8 MySQL 
+```sql
+sqlite3 name.db .dump
+sqlite3 name.db
+.schema 
+```
+
+## 3.9 KeePassXC
+```bash
+keepassxc-cli ls recovery.kdbx 
+
+# If password protected 
+python3 keepass2john.py recovery.kdbx 
+
+# or
+Use KeePassXC GUI app
+```
+
+## 4.0 Gitea 
+
+```bash
+# Check Vhost & Explore tab. | .env | docker-compose.yml 
+mkdir gitea 
+cd gitea
+docker compose up -d 
+docker compose ps 
+# Check the service
+docker compose exec -it gitea sh
+
 ```
 
 ---
