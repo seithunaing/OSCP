@@ -149,7 +149,6 @@ docker compose up -d
 docker compose ps 
 # Check the service
 docker compose exec -it gitea sh
-
 ```
 
 ---
