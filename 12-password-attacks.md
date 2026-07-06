@@ -97,6 +97,15 @@ cat ~/.mysql_history
 find / -name '*.bak' -o -name '*.old' -o -name '*.backup' 2>/dev/null
 ```
 
+## 12.5 PuTTY-User-Key-File 
+
+```bash
+puttygen root.ppk -O private-openssh -o id_rsa
+puttygen root.ppk -O public-openssh -o rd_rsa.pub
+
+ssh -i id_rsa username@domain.local
+```
+
 ---
 
 [← Prev: 11 — Windows Privilege Escalation](12-windows-privilege-escalation.md) | [Next: 13 — Active Directory Attacks →](14-active-directory-attacks.md)

