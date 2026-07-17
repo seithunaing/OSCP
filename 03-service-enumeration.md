@@ -151,6 +151,14 @@ docker compose ps
 docker compose exec -it gitea sh
 ```
 
+## Windows EXE & Dotnet - monodis 
+
+```bash
+monodis Name.exe > Name.il
+
+grep -Ei "ldap|password|DirectoryEntry|DirectorySearcher|Decrypt|AES|key" UserInfo.il
+```
+
 ---
 
 [← Prev: 02 — Information Gathering & Scanning](02-information-gathering-and-scanning.md) | [Next: 04 — Vulnerability Research →](04-vulnerability-research.md)
