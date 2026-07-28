@@ -36,6 +36,9 @@ sudo mount -t cifs //TARGET/SHARE /mnt -o username=user,password=pass
 ftp TARGET
 # Username: anonymous   Password: anonymous or blank
 
+# Type passvie if in Extended Passvie Mode.
+passive 
+
 # nmap FTP scripts
 nmap --script='ftp-anon,ftp-bounce,ftp-syst,ftp-brute' -p 21 TARGET
 
@@ -150,6 +153,16 @@ docker compose ps
 # Check the service
 docker compose exec -it gitea sh
 ```
+
+## 4.1 Redis
+
+```bash
+redis-cli -h $IP
+> auth $PASS
+> keys * 
+> get "pk:.."
+```
+
 
 ## Windows EXE & Dotnet - monodis 
 

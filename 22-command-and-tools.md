@@ -10,6 +10,7 @@ file file.exe
 readpe file.exe
 pesec file.exe
 strings file.exe
+strings -a files.exe | grep -iE -A5 -B5 'User'
 
 
 ```
@@ -17,4 +18,4 @@ strings file.exe
 
 ---
 
-[← Back to index](README.md)
+[← Back to index](README.md)d

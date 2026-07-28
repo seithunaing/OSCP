@@ -21,6 +21,7 @@ sudo nmap --script='http-enum,http-title' -p 80,443 TARGET
 
 # UDP scan (don't ignore UDP — often has interesting services)
 sudo nmap -sU --top-ports 20 TARGET -oA nmap/udp
+sudo nmap -sU --top-ports 100 -Pn -n TARGET --reason
 sudo nmap -sU -p 161,500,1194,53,69 TARGET
 
 # OS detection
