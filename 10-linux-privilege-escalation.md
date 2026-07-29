@@ -181,6 +181,8 @@ uname -r
 /tmp/les.sh 2>/dev/null | grep -i 'highly probable'
 ```
 
+- [HackTricks](https://hacktricks.wiki/en/linux-hardening/main-system-information/linux-privilege-escalation-checklist.html) - Linux Privilege Escalation Checklist
+
 ---
 
 [← Prev: 09 — Shells & Payloads](10-shells-and-payloads.md) | [Next: 11 — Windows Privilege Escalation →](12-windows-privilege-escalation.md)
