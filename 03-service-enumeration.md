@@ -69,7 +69,30 @@ done
 curl -s http://TARGET/ | grep -i 'src\|href\|action\|api'
 ```
 
-## 3.4 SNMP (UDP 161)
+## 3.4 RPC - NFS (111, 2049)
+
+```bash
+# Port 2049 open 
+showmount TARGET
+apt-cache search showmount
+showmount -e TARGET 
+
+mkdir mnt
+sudo mount -t nfs TARGET:/mnt/<name> mnt
+# download the file
+cp file ..
+
+# Check the version, SUID, and remount with root user if needed.
+sudo su     # touch text 
+umount mnt 
+mount -t nfs -o vers=3,rw TARGET:/mnt/<name> mnt
+
+# Use nfsclient 
+sudo ./nfsclient TARGET:/mnt/<name> root:0:0: ls /
+```
+- [nfsclient](https://github.com/mubix/nfsclient)
+
+## 3.5 SNMP (UDP 161)
 
 ```bash
 # Brute force community strings
@@ -84,22 +107,6 @@ snmpwalk -v1 -c public TARGET 1.3.6.1.2.1.25.6.3.1.2      # Installed software
 # snmp-check
 snmp-check TARGET -c public
 ```
-
-## 3.5 Other Services
-
-| Port | Service | Key Enumeration Commands |
-|------|---------|--------------------------|
-| 22 | SSH | `ssh-audit TARGET`; banner grab `nc TARGET 22`; try defaults; check version CVEs |
-| 25 | SMTP | `telnet TARGET 25`; `EHLO`; `VRFY user`; `smtp-user-enum -M VRFY -U users.txt -t TARGET` |
-| 110 | POP3 | `telnet TARGET 110`; `USER`/`PASS`; `LIST`; `RETR 1` |
-| 135 | Rpc |  | 
-| 143 | IMAP | `telnet TARGET 143`; `LOGIN user pass`; `SELECT INBOX`; `FETCH 1 BODY[]` |
-| 1433 | MSSQL | `impacket-mssqlclient sa@TARGET`; `crackmapexec mssql TARGET -u sa -p ''` |
-| 3128 | Squid | `curl -i --proxy http://$IP:3128 http://$IP` |
-| 3306 | MySQL | `mysql -h TARGET -u root -p`; `mysqldump`; `show databases` |
-| 3389 | RDP | `nmap --script='rdp-enum-encryption'`; `xfreerdp /v:TARGET /u:user /p:pass` |
-| 5985 | WinRM | `evil-winrm -i TARGET -u user -p pass`; `crackmapexec winrm TARGET` |
-| 5432 | PgSQL | `psql -h TARGET -U postgres`; `\l`; `SELECT version()` |
 
 
 ## 3.6 Git (.git) 
@@ -163,6 +170,21 @@ redis-cli -h $IP
 > get "pk:.."
 ```
 
+## 4.2 Other Services
+
+| Port | Service | Key Enumeration Commands |
+|------|---------|--------------------------|
+| 22 | SSH | `ssh-audit TARGET`; banner grab `nc TARGET 22`; try defaults; check version CVEs |
+| 25 | SMTP | `telnet TARGET 25`; `EHLO`; `VRFY user`; `smtp-user-enum -M VRFY -U users.txt -t TARGET` |
+| 110 | POP3 | `telnet TARGET 110`; `USER`/`PASS`; `LIST`; `RETR 1` |
+| 135 | Rpc |  | 
+| 143 | IMAP | `telnet TARGET 143`; `LOGIN user pass`; `SELECT INBOX`; `FETCH 1 BODY[]` |
+| 1433 | MSSQL | `impacket-mssqlclient sa@TARGET`; `crackmapexec mssql TARGET -u sa -p ''` |
+| 3128 | Squid | `curl -i --proxy http://$IP:3128 http://$IP` |
+| 3306 | MySQL | `mysql -h TARGET -u root -p`; `mysqldump`; `show databases` |
+| 3389 | RDP | `nmap --script='rdp-enum-encryption'`; `xfreerdp /v:TARGET /u:user /p:pass` |
+| 5985 | WinRM | `evil-winrm -i TARGET -u user -p pass`; `crackmapexec winrm TARGET` |
+| 5432 | PgSQL | `psql -h TARGET -U postgres`; `\l`; `SELECT version()` |
 
 ## Windows EXE & Dotnet - monodis 
 
@@ -171,6 +193,7 @@ monodis Name.exe > Name.il
 
 grep -Ei "ldap|password|DirectoryEntry|DirectorySearcher|Decrypt|AES|key" UserInfo.il
 ```
+
 
 ---
 

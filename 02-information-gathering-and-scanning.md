@@ -2,7 +2,7 @@
 
 [← Back to index](README.md)
 
-## 2.1 nmap — The Core Scanner
+## 2.1.1 nmap — The Core Scanner
 
 ```bash
 # Phase 1 — fast all-ports (find every open port first)
@@ -31,6 +31,14 @@ sudo nmap -O TARGET
 sudo nmap -sn 10.11.x.0/24
 sudo nmap -sn 10.11.x.0/24 --open
 ```
+
+## 2.1.2 RustScan - The Flash
+
+```bash
+# scan open ports and send it to namp
+rustscan -a TARGET -- -A 
+```
+
 
 ## 2.2 Passive Reconnaissance
 
