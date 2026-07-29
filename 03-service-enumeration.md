@@ -71,7 +71,7 @@ curl -s http://TARGET/ | grep -i 'src\|href\|action\|api'
 
 ## 3.4 RPC - NFS (111, 2049)
 
-- [nfsclient](https://github.com/mubix/nfsclient)
+- [nfsclient](https://github.com/mubix/nfsclient) 
 
 ```bash
 # Port 2049 open 
@@ -91,6 +91,7 @@ mount -t nfs -o vers=3,rw TARGET:/mnt/<name> mnt
 
 # Use nfsclient 
 sudo ./nfsclient TARGET:/mnt/<name> root:0:0: ls /
+# Check version and permission
 ```
 
 
