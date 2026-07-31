@@ -135,6 +135,7 @@ docker compose ps
 ```
 
 ## 3.8 MySQL 
+
 ```sql
 sqlite3 name.db .dump
 sqlite3 name.db
@@ -142,6 +143,7 @@ sqlite3 name.db
 ```
 
 ## 3.9 KeePassXC
+
 ```bash
 keepassxc-cli ls recovery.kdbx 
 
@@ -188,6 +190,7 @@ redis-cli -h $IP
 | 3389 | RDP | `nmap --script='rdp-enum-encryption'`; `xfreerdp /v:TARGET /u:user /p:pass` |
 | 5985 | WinRM | `evil-winrm -i TARGET -u user -p pass`; `crackmapexec winrm TARGET` |
 | 5432 | PgSQL | `psql -h TARGET -U postgres`; `\l`; `SELECT version()` |
+| 8978 | CloudBeaver |  |
 
 ## Windows EXE & Dotnet - monodis 
 
