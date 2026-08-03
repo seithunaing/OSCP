@@ -37,6 +37,7 @@ sudo nmap -sn 10.11.x.0/24 --open
 ```bash
 # scan open ports and send it to namp
 rustscan -a TARGET -- -A 
+rustscan -b 500 -a TARGET -- -sC -sV -Pn 
 ```
 
 

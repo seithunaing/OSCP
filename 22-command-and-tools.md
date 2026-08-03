@@ -22,6 +22,14 @@ ssh-keygen -t ed25519 -f ./id_ed25519
 echo 'id_ed25519.pub' > authorized_keys 
 ```
 
+### IMAP Specific
+
+- [IMAP Sessions](https://www.atmail.com/blog/imap-101-manual-imap-sessions/)
+
+
+### Marco Generator 
+
+- [Malicious Macro Generator](https://github.com/0bfxgh0st/MMG-LO)
 
 ---
 

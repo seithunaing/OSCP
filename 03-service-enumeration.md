@@ -175,12 +175,26 @@ redis-cli -h $IP
 > get "pk:.."
 ```
 
+## 4.2 Rsync 
+
+```bash
+nmap -sV --script "rsync-list-modules" -p $PORT $RHOST
+
+# Sync files from Target Machine 
+rsync -avz RHOST::$NAME . 
+
+# Sync files from Kali Machine 
+# Example adding pub key + authourized_keys and rsync .ssh folder
+rsync -av /path/to/file/.ssh rsync://$NAME@RHOST/$NAME/.ssh 
+```
+
 ## 4.2 Other Services
 
 | Port | Service | Key Enumeration Commands |
 |------|---------|--------------------------|
 | 22 | SSH | `ssh-audit TARGET`; banner grab `nc TARGET 22`; try defaults; check version CVEs |
 | 25 | SMTP | `telnet TARGET 25`; `EHLO`; `VRFY user`; `smtp-user-enum -M VRFY -U users.txt -t TARGET` |
+| 79 | Finger | `finger @TARGET`; `finger admin@TARGET` | 
 | 110 | POP3 | `telnet TARGET 110`; `USER`/`PASS`; `LIST`; `RETR 1` |
 | 135 | Rpc |  | 
 | 143 | IMAP | `telnet TARGET 143`; `LOGIN user pass`; `SELECT INBOX`; `FETCH 1 BODY[]` |
@@ -191,6 +205,8 @@ redis-cli -h $IP
 | 5985 | WinRM | `evil-winrm -i TARGET -u user -p pass`; `crackmapexec winrm TARGET` |
 | 5432 | PgSQL | `psql -h TARGET -U postgres`; `\l`; `SELECT version()` |
 | 8978 | CloudBeaver |  |
+
+- [IMAP Sessions](https://www.atmail.com/blog/imap-101-manual-imap-sessions/)
 
 ## Windows EXE & Dotnet - monodis 
 
