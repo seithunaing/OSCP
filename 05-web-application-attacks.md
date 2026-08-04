@@ -45,6 +45,8 @@ shell.php  ->  shell.php5 / shell.phtml / shell.phar
 # MIME type bypass (change in Burp Suite)
 Content-Type: image/jpeg   (while uploading .php)
 
+# Edit php shell with Magic byte like adding on top GIF89a; 
+
 # Double extension
 shell.jpg.php   shell.php.jpg
 ```

@@ -163,7 +163,7 @@ cd gitea
 docker compose up -d 
 docker compose ps 
 # Check the service
-docker compose exec -it gitea sh
+docker compose exec -it gitea bash
 ```
 
 ## 4.1 Redis
@@ -203,7 +203,7 @@ rsync -av /path/to/file/.ssh rsync://$NAME@RHOST/$NAME/.ssh
 | 3306 | MySQL | `mysql -h TARGET -u root -p`; `mysqldump`; `show databases` |
 | 3389 | RDP | `nmap --script='rdp-enum-encryption'`; `xfreerdp /v:TARGET /u:user /p:pass` |
 | 5985 | WinRM | `evil-winrm -i TARGET -u user -p pass`; `crackmapexec winrm TARGET` |
-| 5432 | PgSQL | `psql -h TARGET -U postgres`; `\l`; `SELECT version()` |
+| 5432 | PgSQL | `psql -h TARGET -U postgres -p 5437`; `\l`; `SELECT version()` |
 | 8978 | CloudBeaver |  |
 
 - [IMAP Sessions](https://www.atmail.com/blog/imap-101-manual-imap-sessions/)

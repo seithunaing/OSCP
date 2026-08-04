@@ -48,11 +48,17 @@ find / -perm -222 -type d 2>/dev/null
 find / -perm -o w -type d 2>/dev/null
 find / -perm -o x -type d 2>/dev/null
 
+find / -path /proc -prune -o -type f -writable -print 2>/dev/null
+find / -path /proc -prune -o -type d -writable -print 2>/dev/null
+
 # Network and internal services
 netstat -lt
 netstat -ano
 ss -tlnp && netstat -tulpn 2>/dev/null
 cat /etc/hosts
+
+# If SSH open Local Port-forward 
+ssh -L 8080:127.0.0.1:80 $usrname@$IP
 
 # Sensitive files
 cat /etc/passwd && cat /etc/shadow 2>/dev/null
