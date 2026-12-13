@@ -101,6 +101,9 @@ sudo ./nfsclient TARGET:/mnt/<name> root:0:0: ls /
 # Brute force community strings
 onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp.txt TARGET
 
+# Comment out mibs; at "/etc/snmp/snmp.conf"
+snmpbulkwalk -v2c -c $community-string TARGET nsExtendOutput1
+
 # Walk SNMP tree
 snmpwalk -v2c -c public TARGET
 snmpwalk -v1 -c public TARGET 1.3.6.1.4.1.77.1.2.25       # Windows users
