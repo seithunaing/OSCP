@@ -104,14 +104,14 @@ onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp.txt TARGET
 # Comment out mibs; at "/etc/snmp/snmp.conf"
 snmpbulkwalk -v2c -c $community-string TARGET nsExtendOutput1
 
-# Walk SNMP tree
-snmpwalk -v2c -c public TARGET
-snmpwalk -v1 -c public TARGET 1.3.6.1.4.1.77.1.2.25       # Windows users
-snmpwalk -v1 -c public TARGET 1.3.6.1.2.1.25.4.2.1.2      # Running processes
-snmpwalk -v1 -c public TARGET 1.3.6.1.2.1.25.6.3.1.2      # Installed software
+# Walk SNMP tree 
+snmpwalk -v2c -c STRING TARGET
+snmpwalk -v1 -c STRING TARGET 1.3.6.1.4.1.77.1.2.25       # Windows users
+snmpwalk -v1 -c STRING TARGET 1.3.6.1.2.1.25.4.2.1.2      # Running processes
+snmpwalk -v1 -c STRING TARGET 1.3.6.1.2.1.25.6.3.1.2      # Installed software
 
 # snmp-check
-snmp-check TARGET -c public
+snmp-check TARGET -c STRING
 ```
 
 

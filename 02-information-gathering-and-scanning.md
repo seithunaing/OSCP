@@ -100,6 +100,8 @@ ffuf -c -r -w "/usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt
 # Username Fuzzing - Run untill it completed. 
 ffuf -request login.req -request-proto http -w /usr/share/seclists/Usernames/Names/names.txt
 
+feroxbuster -u 'http://TARGET/' -w '/usr/share/seclists/Discovery/Web-Content/common.txt' -t 10 -L 10 -k -C 404 -x php
+
 # whatweb — technology fingerprinting
 whatweb -a 3 http://TARGET
 

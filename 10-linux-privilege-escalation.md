@@ -35,6 +35,8 @@ find / -perm -u=s -type f 2>/dev/null
 
 # Capabilities
 getcap -r / 2>/dev/null
+# For example  '/usr/bin/gawk cap_dac_read_search=ep' ; any unprivileged user can read arbitrary files on the Linux system
+
 
 # Cron jobs
 cat /etc/crontab
