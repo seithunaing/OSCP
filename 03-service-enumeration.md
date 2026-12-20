@@ -98,6 +98,15 @@ sudo ./nfsclient TARGET:/mnt/<name> root:0:0: ls /
 ## 3.5 SNMP (UDP 161)
 
 ```bash
+# namp detail
+nmap -sU -p 161 --script snmp-info TARGET 
+
+snmpwalk -v3 -l noAuthNoPriv -u USER TARGET 
+legba snmp3 --target TARGET -U users.txt -P passwords.txt
+snmpwalk -v3 -u USER -A passwphrase TARGET -l authNoPriv
+[or]
+snmpbulkwalk -v3 -l authNoPriv -u USER -A TARGET
+
 # Brute force community strings
 onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp.txt TARGET
 
@@ -113,7 +122,6 @@ snmpwalk -v1 -c STRING TARGET 1.3.6.1.2.1.25.6.3.1.2      # Installed software
 # snmp-check
 snmp-check TARGET -c STRING
 ```
-
 
 ## 3.6 Git (.git) 
 
